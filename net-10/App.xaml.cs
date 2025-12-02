@@ -18,6 +18,7 @@ namespace Raygun_WPF;
 public partial class App : Application
 {
     public RaygunClient _raygunClient;
+    public RaygunRumService _rumService;
 
     public App()
     {
@@ -31,6 +32,12 @@ public partial class App : Application
             ApiKey = apiKey 
         };
         _raygunClient = new RaygunClient(settings);
+        
+        // Initialize RUM service
+        _rumService = new RaygunRumService();
+        
+        // Send session start event
+        _ = Task.Run(async () => await _rumService.SendSessionStartAsync());
         
         // Hook up to unhandled exception events
         DispatcherUnhandledException += OnDispatcherUnhandledException;

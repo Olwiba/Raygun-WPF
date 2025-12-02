@@ -5,35 +5,151 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Raygun_WPF_Framework"
         mc:Ignorable="d"
-        Title="Raygun WPF Demo (.NET Framework)" Height="450" Width="800">
+        Title="Raygun WPF Demo (.NET Framework)" Height="700" Width="1000">
     <Grid>
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-            <TextBlock Text="Raygun Crash Reporting Demo" 
-                       FontSize="24" 
-                       FontWeight="Bold" 
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,20"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="Raygun Demo (.NET Framework)" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   HorizontalAlignment="Center"
+                   Margin="0,10,0,20"/>
+        
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
             
-            <Button Name="ThrowExceptionButton" 
-                    Content="Throw Unhandled Exception" 
-                    Width="200" 
-                    Height="40" 
-                    Margin="0,0,0,10"
-                    Click="ThrowExceptionButton_Click"/>
-                    
-            <Button Name="SendManualExceptionButton" 
-                    Content="Send Manual Exception" 
-                    Width="200" 
-                    Height="40" 
-                    Margin="0,0,0,20"
-                    Click="SendManualExceptionButton_Click"/>
-                    
-            <TextBlock Text="Note: Add your Raygun API key to the .env file (RAYGUN_API_KEY=your_key_here)" 
-                       FontSize="12" 
-                       FontStyle="Italic"
-                       HorizontalAlignment="Center"
-                       Margin="20,0,20,0"
-                       TextWrapping="Wrap"/>
-        </StackPanel>
+            <!-- Left Column - Crash Reporting -->
+            <StackPanel Grid.Column="0" Margin="10">
+                <TextBlock Text="Crash Reporting Tests" 
+                           FontSize="16" 
+                           FontWeight="Bold" 
+                           Margin="0,0,0,10"/>
+                
+                <Button Name="ThrowExceptionButton" 
+                        Content="Throw Unhandled Exception" 
+                        Width="200" 
+                        Height="35" 
+                        Margin="0,0,0,10"
+                        Click="ThrowExceptionButton_Click"/>
+                        
+                <Button Name="SendManualExceptionButton" 
+                        Content="Send Manual Exception" 
+                        Width="200" 
+                        Height="35" 
+                        Margin="0,0,0,20"
+                        Click="SendManualExceptionButton_Click"/>
+                
+                <TextBlock Text="Real User Monitoring Tests" 
+                           FontSize="16" 
+                           FontWeight="Bold" 
+                           Margin="0,0,0,10"/>
+                
+                <TextBlock Text="(Local tracking - no desktop RUM API)" 
+                           FontSize="10" 
+                           FontStyle="Italic" 
+                           Foreground="Gray"
+                           Margin="0,0,0,10"/>
+                
+                <Button Name="TrackPageViewButton" 
+                        Content="Track Page View" 
+                        Width="200" 
+                        Height="35" 
+                        Margin="0,0,0,10"
+                        Click="TrackPageViewButton_Click"/>
+                
+                <Button Name="TrackCustomEventButton" 
+                        Content="Track Custom Event" 
+                        Width="200" 
+                        Height="35" 
+                        Margin="0,0,0,10"
+                        Click="TrackCustomEventButton_Click"/>
+                
+                <Button Name="TrackUserActionButton" 
+                        Content="Track User Action" 
+                        Width="200" 
+                        Height="35" 
+                        Margin="0,0,0,10"
+                        Click="TrackUserActionButton_Click"/>
+                
+                <Button Name="SimulateWorkflowButton" 
+                        Content="Simulate User Workflow" 
+                        Width="200" 
+                        Height="35" 
+                        Margin="0,0,0,20"
+                        Click="SimulateWorkflowButton_Click"/>
+            </StackPanel>
+            
+            <!-- Right Column - RUM Data Display -->
+            <StackPanel Grid.Column="1" Margin="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Session" 
+                               FontSize="16" 
+                               FontWeight="Bold" 
+                               Margin="0,0,0,10"/>
+                    <Button Grid.Column="1" Name="CopySessionButton" 
+                            Content="Copy" 
+                            Width="50" 
+                            Height="25" 
+                            Margin="5,0,0,10"
+                            Click="CopySessionButton_Click"/>
+                </Grid>
+                
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+                    <StackPanel Name="SessionInfoPanel">
+                        <TextBlock Name="SessionIdText" Text="Session ID: Loading..." FontSize="10" Margin="0,0,0,5"/>
+                        <TextBlock Name="SessionDurationText" Text="Duration: 0s" FontSize="10" Margin="0,0,0,5"/>
+                        <TextBlock Name="EventCountText" Text="Events: 0" FontSize="10" Margin="0,0,0,5"/>
+                        <TextBlock Name="PlatformText" Text="Platform: .NET Framework WPF" FontSize="10" Margin="0,0,0,5"/>
+                        <TextBlock Name="ApiStatusText" Text="API Status: Ready" FontSize="10" Margin="0,0,0,5" Foreground="Blue"/>
+                    </StackPanel>
+                </Border>
+                
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Events" 
+                               FontSize="14" 
+                               FontWeight="Bold" 
+                               Margin="0,0,0,10"/>
+                    <Button Grid.Column="1" Name="CopyEventsButton" 
+                            Content="Copy" 
+                            Width="50" 
+                            Height="25" 
+                            Margin="5,0,0,10"
+                            Click="CopyEventsButton_Click"/>
+                </Grid>
+                
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="5" Height="250">
+                    <ScrollViewer>
+                        <TextBlock Name="RumEventsLog" 
+                                   Text="Events will appear here..." 
+                                   FontSize="10" 
+                                   TextWrapping="Wrap"
+                                   FontFamily="Consolas"/>
+                    </ScrollViewer>
+                </Border>
+                
+                <TextBlock FontSize="12" 
+                           FontStyle="Italic"
+                           HorizontalAlignment="Center"
+                           Margin="0,20,0,0"
+                           TextWrapping="Wrap"
+                           Text="Configuration&#10;Add your Raygun API key to .env file&#10;(RAYGUN_API_KEY=your_key_here)"/>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>
