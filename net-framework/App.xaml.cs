@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Net;
@@ -34,7 +35,14 @@ namespace Raygun_WPF_Framework
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        _raygunClient.Send(e.Exception);
+        _raygunClient.SendInBackground(e.Exception, new List<string> { "unhandled", "net-framework" }, 
+            new Dictionary<string, object> 
+            { 
+                { "Version", ".NET Framework 4.8" },
+                { "Framework", "Legacy .NET Framework" },
+                { "ExceptionType", "Unhandled" },
+                { "Timestamp", DateTime.Now.ToString() }
+            });
     }
     }
 }

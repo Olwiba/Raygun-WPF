@@ -32,7 +32,7 @@ namespace Raygun_WPF_Framework
     private void ThrowExceptionButton_Click(object sender, RoutedEventArgs e)
     {
         // This will throw an unhandled exception that gets caught by the global handler
-        throw new InvalidOperationException("This is a test unhandled exception from Raygun WPF Demo!");
+        throw new InvalidOperationException("TEST UNHANDLED EXCEPTION from .NET Framework version - Raygun WPF Demo!");
     }
 
     private void SendManualExceptionButton_Click(object sender, RoutedEventArgs e)
@@ -40,16 +40,18 @@ namespace Raygun_WPF_Framework
         try
         {
             // Simulate some operation that fails
-            throw new ArgumentException("This is a test handled exception from Raygun WPF Demo!");
+            throw new ArgumentException("TEST MANUAL EXCEPTION from .NET Framework version - Raygun WPF Demo!");
         }
         catch (Exception ex)
         {
             // Send the exception manually to Raygun
-            _raygunClient.SendInBackground(ex, new List<string> { "manual-test", "demo" }, 
+            _raygunClient.SendInBackground(ex, new List<string> { "manual-test", "demo", "net-framework" }, 
                 new Dictionary<string, object> 
                 { 
-                    { "TestData", "Manual exception test" },
+                    { "TestData", "Manual exception test from .NET Framework" },
                     { "UserAction", "Clicked Manual Exception Button" },
+                    { "Version", ".NET Framework 4.8" },
+                    { "Framework", "Legacy .NET Framework" },
                     { "Timestamp", DateTime.Now.ToString() }
                 });
                 

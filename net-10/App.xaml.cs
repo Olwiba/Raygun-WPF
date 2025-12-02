@@ -1,4 +1,6 @@
-﻿using System.Configuration;
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Net;
 using System.Windows;
@@ -35,7 +37,14 @@ public partial class App : Application
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        _ = _raygunClient.SendAsync(e.Exception);
+        _ = _raygunClient.SendAsync(e.Exception, new List<string> { "unhandled", "net-10" }, 
+            new Dictionary<string, object> 
+            { 
+                { "Version", ".NET 10" },
+                { "Framework", "Modern .NET Core" },
+                { "ExceptionType", "Unhandled" },
+                { "Timestamp", DateTime.Now.ToString() }
+            });
     }
 }
 
