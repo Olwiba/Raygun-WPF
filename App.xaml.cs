@@ -1,6 +1,9 @@
 ﻿using System.Configuration;
 using System.Data;
+using System.Net;
 using System.Windows;
+using System.Windows.Threading;
+using Mindscape.Raygun4Net;
 
 namespace Raygun_WPF;
 
@@ -9,5 +12,20 @@ namespace Raygun_WPF;
 /// </summary>
 public partial class App : Application
 {
+    public RaygunClient _raygunClient = new RaygunClient("paste_your_api_key_here");
+
+    public App()
+    {
+        // Enable TLS 1.2 
+        ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+        
+        // Hook up to unhandled exception events
+        DispatcherUnhandledException += OnDispatcherUnhandledException;
+    }
+
+    private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+    {
+        _raygunClient.Send(e.Exception);
+    }
 }
 

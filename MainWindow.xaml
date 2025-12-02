@@ -5,8 +5,35 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Raygun_WPF"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Raygun WPF Demo" Height="450" Width="800">
     <Grid>
-
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="Raygun Crash Reporting Demo" 
+                       FontSize="24" 
+                       FontWeight="Bold" 
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"/>
+            
+            <Button Name="ThrowExceptionButton" 
+                    Content="Throw Unhandled Exception" 
+                    Width="200" 
+                    Height="40" 
+                    Margin="0,0,0,10"
+                    Click="ThrowExceptionButton_Click"/>
+                    
+            <Button Name="SendManualExceptionButton" 
+                    Content="Send Manual Exception" 
+                    Width="200" 
+                    Height="40" 
+                    Margin="0,0,0,20"
+                    Click="SendManualExceptionButton_Click"/>
+                    
+            <TextBlock Text="Note: Replace 'paste_your_api_key_here' in App.xaml.cs with your actual Raygun API key" 
+                       FontSize="12" 
+                       FontStyle="Italic"
+                       HorizontalAlignment="Center"
+                       Margin="20,0,20,0"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
     </Grid>
 </Window>
