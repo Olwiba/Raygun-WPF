@@ -1,0 +1,39 @@
+﻿<Window x:Class="Raygun_WPF_Framework.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Raygun_WPF_Framework"
+        mc:Ignorable="d"
+        Title="Raygun WPF Demo (.NET Framework)" Height="450" Width="800">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="Raygun Crash Reporting Demo" 
+                       FontSize="24" 
+                       FontWeight="Bold" 
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"/>
+            
+            <Button Name="ThrowExceptionButton" 
+                    Content="Throw Unhandled Exception" 
+                    Width="200" 
+                    Height="40" 
+                    Margin="0,0,0,10"
+                    Click="ThrowExceptionButton_Click"/>
+                    
+            <Button Name="SendManualExceptionButton" 
+                    Content="Send Manual Exception" 
+                    Width="200" 
+                    Height="40" 
+                    Margin="0,0,0,20"
+                    Click="SendManualExceptionButton_Click"/>
+                    
+            <TextBlock Text="Note: Add your Raygun API key to the .env file (RAYGUN_API_KEY=your_key_here)" 
+                       FontSize="12" 
+                       FontStyle="Italic"
+                       HorizontalAlignment="Center"
+                       Margin="20,0,20,0"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+    </Grid>
+</Window>

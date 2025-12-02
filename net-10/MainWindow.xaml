@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Raygun_WPF"
         mc:Ignorable="d"
-        Title="Raygun WPF Demo" Height="450" Width="800">
+        Title="Raygun WPF Demo (.NET 10)" Height="450" Width="800">
     <Grid>
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
             <TextBlock Text="Raygun Crash Reporting Demo" 

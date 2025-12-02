@@ -33,7 +33,7 @@ public partial class MainWindow : Window
         throw new InvalidOperationException("This is a test unhandled exception from Raygun WPF Demo!");
     }
 
-    private void SendManualExceptionButton_Click(object sender, RoutedEventArgs e)
+    private async void SendManualExceptionButton_Click(object sender, RoutedEventArgs e)
     {
         try
         {
@@ -42,8 +42,8 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            // Send the exception manually to Raygun
-            _raygunClient.SendInBackground(ex, new List<string> { "manual-test", "demo" }, 
+            // Send the exception manually to Raygun using modern async API
+            await _raygunClient.SendAsync(ex, new List<string> { "manual-test", "demo" }, 
                 new Dictionary<string, object> 
                 { 
                     { "TestData", "Manual exception test" },

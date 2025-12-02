@@ -1,4 +1,5 @@
-﻿using System.Configuration;
+﻿using System;
+using System.Configuration;
 using System.Data;
 using System.Net;
 using System.Windows;
@@ -6,13 +7,13 @@ using System.Windows.Threading;
 using Mindscape.Raygun4Net;
 using DotNetEnv;
 
-namespace Raygun_WPF;
-
-/// <summary>
-/// Interaction logic for App.xaml
-/// </summary>
-public partial class App : Application
+namespace Raygun_WPF_Framework
 {
+    /// <summary>
+    /// Interaction logic for App.xaml
+    /// </summary>
+    public partial class App : Application
+    {
     public RaygunClient _raygunClient;
 
     public App()
@@ -34,6 +35,7 @@ public partial class App : Application
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         _raygunClient.Send(e.Exception);
+    }
     }
 }
 
