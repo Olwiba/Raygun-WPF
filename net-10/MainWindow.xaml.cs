@@ -256,4 +256,140 @@ public partial class MainWindow : Window
         Clipboard.SetText(eventsData);
         MessageBox.Show("Events log copied to clipboard!", "Copied", MessageBoxButton.OK, MessageBoxImage.Information);
     }
+
+    // Segmentation Test Button Handlers
+    private async void TestCustomerAButton_Click(object sender, RoutedEventArgs e)
+    {
+        // Set customer A context
+        _raygunClient.UserInfo = new RaygunIdentifierMessage("customer_a_12345")
+        {
+            IsAnonymous = false,
+            FullName = "Acme Corp Enterprise",
+            Email = "admin@acmecorp.com",
+            FirstName = "Enterprise Customer"
+        };
+
+        // Simulate an error with customer A context
+        try
+        {
+            throw new InvalidOperationException("SEGMENTATION TEST: Customer A (Enterprise) - Feature access error");
+        }
+        catch (Exception ex)
+        {
+            await _raygunClient.SendAsync(ex, 
+                new List<string> { "segmentation-test", "customer-a", "enterprise", "net-10" },
+                new Dictionary<string, object>
+                {
+                    { "CustomerId", "customer_a_12345" },
+                    { "CustomerName", "Acme Corp" },
+                    { "CustomerTier", "Enterprise" },
+                    { "SubscriptionPlan", "Premium" },
+                    { "MonthlyRevenue", 15000 },
+                    { "Region", "North America" },
+                    { "TestType", "Customer Segmentation" },
+                    { "Framework", ".NET 10" }
+                });
+        }
+
+        MessageBox.Show("Customer A error sent with Enterprise segmentation!", "Segmentation Test", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private async void TestCustomerBButton_Click(object sender, RoutedEventArgs e)
+    {
+        // Set customer B context
+        _raygunClient.UserInfo = new RaygunIdentifierMessage("customer_b_67890")
+        {
+            IsAnonymous = false,
+            FullName = "StartupCo",
+            Email = "founder@startupco.com",
+            FirstName = "Startup Customer"
+        };
+
+        // Simulate an error with customer B context
+        try
+        {
+            throw new ArgumentException("SEGMENTATION TEST: Customer B (Starter) - Rate limit exceeded");
+        }
+        catch (Exception ex)
+        {
+            await _raygunClient.SendAsync(ex,
+                new List<string> { "segmentation-test", "customer-b", "starter", "net-10" },
+                new Dictionary<string, object>
+                {
+                    { "CustomerId", "customer_b_67890" },
+                    { "CustomerName", "StartupCo" },
+                    { "CustomerTier", "Starter" },
+                    { "SubscriptionPlan", "Basic" },
+                    { "MonthlyRevenue", 99 },
+                    { "Region", "Europe" },
+                    { "TestType", "Customer Segmentation" },
+                    { "Framework", ".NET 10" }
+                });
+        }
+
+        MessageBox.Show("Customer B error sent with Starter segmentation!", "Segmentation Test", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private async void TestVersion1Button_Click(object sender, RoutedEventArgs e)
+    {
+        // Set version 1.0.0 context
+        _raygunClient.ApplicationVersion = "1.0.0";
+
+        try
+        {
+            throw new NotSupportedException("VERSION TEST: Feature not available in version 1.0.0");
+        }
+        catch (Exception ex)
+        {
+            await _raygunClient.SendAsync(ex,
+                new List<string> { "version-test", "v1.0.0", "legacy-version", "net-10" },
+                new Dictionary<string, object>
+                {
+                    { "AppVersion", "1.0.0" },
+                    { "VersionType", "Legacy" },
+                    { "ReleaseDate", "2024-01-15" },
+                    { "SupportStatus", "LTS" },
+                    { "FeatureSet", "Basic" },
+                    { "TestType", "Version Segmentation" },
+                    { "Framework", ".NET 10" }
+                });
+        }
+
+        MessageBox.Show("Version 1.0.0 error sent with legacy version data!", "Version Test", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
+    private async void TestVersion2Button_Click(object sender, RoutedEventArgs e)
+    {
+        // Set version 2.1.5 context
+        _raygunClient.ApplicationVersion = "2.1.5";
+
+        try
+        {
+            throw new FeatureNotImplementedException("VERSION TEST: Beta feature crash in version 2.1.5");
+        }
+        catch (Exception ex)
+        {
+            await _raygunClient.SendAsync(ex,
+                new List<string> { "version-test", "v2.1.5", "current-version", "beta", "net-10" },
+                new Dictionary<string, object>
+                {
+                    { "AppVersion", "2.1.5" },
+                    { "VersionType", "Current" },
+                    { "ReleaseDate", "2024-11-20" },
+                    { "SupportStatus", "Active" },
+                    { "FeatureSet", "Full + Beta" },
+                    { "BetaFeatures", new[] { "AI Assistant", "Real-time Sync", "Advanced Analytics" } },
+                    { "TestType", "Version Segmentation" },
+                    { "Framework", ".NET 10" }
+                });
+        }
+
+        MessageBox.Show("Version 2.1.5 error sent with current version data!", "Version Test", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+}
+
+// Custom exception for demo
+public class FeatureNotImplementedException : Exception
+{
+    public FeatureNotImplementedException(string message) : base(message) { }
 }

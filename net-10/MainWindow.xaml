@@ -85,6 +85,39 @@
                         Height="35" 
                         Margin="0,0,0,20"
                         Click="SimulateWorkflowButton_Click"/>
+                
+                <TextBlock Text="Segmentation Tests" 
+                           FontSize="16" 
+                           FontWeight="Bold" 
+                           Margin="0,0,0,10"/>
+                
+                <Button Name="TestCustomerAButton" 
+                        Content="Test as Customer A (Enterprise)" 
+                        Width="200" 
+                        Height="35" 
+                        Margin="0,0,0,10"
+                        Click="TestCustomerAButton_Click"/>
+                
+                <Button Name="TestCustomerBButton" 
+                        Content="Test as Customer B (Starter)" 
+                        Width="200" 
+                        Height="35" 
+                        Margin="0,0,0,10"
+                        Click="TestCustomerBButton_Click"/>
+                
+                <Button Name="TestVersion1Button" 
+                        Content="Test as Version 1.0.0" 
+                        Width="200" 
+                        Height="35" 
+                        Margin="0,0,0,10"
+                        Click="TestVersion1Button_Click"/>
+                
+                <Button Name="TestVersion2Button" 
+                        Content="Test as Version 2.1.5" 
+                        Width="200" 
+                        Height="35" 
+                        Margin="0,0,0,10"
+                        Click="TestVersion2Button_Click"/>
             </StackPanel>
             
             <!-- Right Column - RUM Data Display -->
