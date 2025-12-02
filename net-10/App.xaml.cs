@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Net;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
 using Mindscape.Raygun4Net;
@@ -37,14 +38,26 @@ public partial class App : Application
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        _ = _raygunClient.SendAsync(e.Exception, new List<string> { "unhandled", "net-10" }, 
-            new Dictionary<string, object> 
-            { 
-                { "Version", ".NET 10" },
-                { "Framework", "Modern .NET Core" },
-                { "ExceptionType", "Unhandled" },
-                { "Timestamp", DateTime.Now.ToString() }
-            });
+        try
+        {
+            // For unhandled exceptions, we need to send synchronously 
+            // because the app will terminate before async operations complete
+            var task = _raygunClient.SendAsync(e.Exception, new List<string> { "unhandled", "net-10" }, 
+                new Dictionary<string, object> 
+                { 
+                    { "Version", ".NET 10" },
+                    { "Framework", "Modern .NET Core" },
+                    { "ExceptionType", "Unhandled" },
+                    { "Timestamp", DateTime.Now.ToString() }
+                });
+            
+            // Wait for the async operation to complete before allowing app to terminate
+            task.Wait(TimeSpan.FromSeconds(5)); // Give it 5 seconds to send
+        }
+        catch
+        {
+            // If sending to Raygun fails, don't prevent the original exception from propagating
+        }
     }
 }
 
