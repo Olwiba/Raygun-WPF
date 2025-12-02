@@ -28,7 +28,7 @@
                     Margin="0,0,0,20"
                     Click="SendManualExceptionButton_Click"/>
                     
-            <TextBlock Text="Note: Replace 'paste_your_api_key_here' in App.xaml.cs with your actual Raygun API key" 
+            <TextBlock Text="Note: Add your Raygun API key to the .env file (RAYGUN_API_KEY=your_key_here)" 
                        FontSize="12" 
                        FontStyle="Italic"
                        HorizontalAlignment="Center"

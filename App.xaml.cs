@@ -4,6 +4,7 @@ using System.Net;
 using System.Windows;
 using System.Windows.Threading;
 using Mindscape.Raygun4Net;
+using DotNetEnv;
 
 namespace Raygun_WPF;
 
@@ -12,10 +13,17 @@ namespace Raygun_WPF;
 /// </summary>
 public partial class App : Application
 {
-    public RaygunClient _raygunClient = new RaygunClient("paste_your_api_key_here");
+    public RaygunClient _raygunClient;
 
     public App()
     {
+        // Load environment variables from .env file
+        Env.Load();
+        
+        // Initialize Raygun with API key from environment
+        string apiKey = Environment.GetEnvironmentVariable("RAYGUN_API_KEY") ?? "paste_your_api_key_here";
+        _raygunClient = new RaygunClient(apiKey);
+        
         // Enable TLS 1.2 
         ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
         
